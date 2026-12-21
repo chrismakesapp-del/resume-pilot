@@ -1,0 +1,180 @@
+@page {
+  size: letter;
+  margin: 0.5in 0.58in;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #111827;
+  background: #ffffff;
+  font-family: "Calibri", "Helvetica Neue", Arial, Helvetica, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body.length-2-page {
+  font-size: 9.8pt;
+  line-height: 1.32;
+}
+
+body.length-3-page {
+  font-size: 10.3pt;
+  line-height: 1.4;
+}
+
+.resume-page {
+  width: 100%;
+  max-width: 7.34in;
+  margin: 0 auto;
+}
+
+.resume-header {
+  border-bottom: 1.5pt solid #1f2937;
+  padding-bottom: 6pt;
+  margin-bottom: 9pt;
+}
+
+.candidate-name {
+  margin: 0;
+  font-size: 19pt;
+  font-weight: 700;
+  letter-spacing: 0.2pt;
+  color: #0f172a;
+}
+
+.candidate-headline {
+  margin: 2pt 0 4pt 0;
+  font-size: 10.8pt;
+  font-weight: 600;
+  color: #334155;
+}
+
+.contact-line {
+  font-size: 8.9pt;
+  color: #374151;
+  word-wrap: break-word;
+}
+
+.resume-section {
+  margin-bottom: 9pt;
+}
+
+.section-heading {
+  margin: 0 0 5pt 0;
+  padding-bottom: 2pt;
+  border-bottom: 0.8pt solid #9ca3af;
+  font-size: 10.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6pt;
+  color: #0f172a;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.summary-text {
+  margin: 0;
+  text-align: left;
+}
+
+.skills-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-row {
+  margin-bottom: 2.5pt;
+}
+
+.skill-category {
+  font-weight: 700;
+  color: #111827;
+}
+
+.experience-item,
+.project-item,
+.education-item {
+  margin-bottom: 8pt;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+  margin-bottom: 2pt;
+}
+
+.entry-primary {
+  font-size: 10pt;
+}
+
+.role-title {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.company-name {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.entry-location {
+  color: #4b5563;
+  font-weight: 400;
+}
+
+.entry-dates {
+  font-size: 9pt;
+  color: #374151;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.role-summary,
+.edu-details,
+.sub-project-desc {
+  margin: 2pt 0 3pt 0;
+  color: #1f2937;
+}
+
+.bullet-list {
+  margin: 2pt 0 0 0;
+  padding-left: 15pt;
+}
+
+.bullet-list li {
+  margin-bottom: 2.2pt;
+}
+
+.employer-projects {
+  margin-top: 4pt;
+  padding-left: 8pt;
+  border-left: 1.5pt solid #d1d5db;
+}
+
+.sub-project {
+  margin-bottom: 4pt;
+}
+
+.sub-project-name {
+  font-weight: 700;
+  color: #111827;
+}
+
+.sub-project-tech {
+  font-size: 9pt;
+  color: #4b5563;
+}
+
+.compact-list li {
+  margin-bottom: 1.5pt;
+}

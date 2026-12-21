@@ -1,0 +1,21 @@
+{
+  "name": "resumepilot-ai",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run prepare --workspace=@resumepilot/extension",
+    "dev:web": "npm run dev --workspace=@resumepilot/web",
+    "dev:extension": "npm run dev --workspace=@resumepilot/extension",
+    "build": "npm run build --workspace=@resumepilot/shared-types && npm run build --workspace=@resumepilot/ui && npm run build --workspace=@resumepilot/web && npm run build --workspace=@resumepilot/extension",
+    "build:web": "npm run build --workspace=@resumepilot/web",
+    "build:extension": "npm run build --workspace=@resumepilot/extension",
+    "test:web": "npm run test --workspace=@resumepilot/web",
+    "test:extension": "npm run test --workspace=@resumepilot/extension",
+    "typecheck": "npm run typecheck --workspace=@resumepilot/shared-types && npm run typecheck --workspace=@resumepilot/web && npm run typecheck --workspace=@resumepilot/extension",
+    "generate:api-types": "node scripts/generate-api-types.mjs"
+  }
+}

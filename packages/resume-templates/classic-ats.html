@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ resume.identity.full_name }} - Resume</title>
+  <style>{{ css_styles }}</style>
+</head>
+<body class="length-{{ page_length | default('2-page') }}">
+  <main class="resume-page">
+    <header class="resume-header">
+      <h1 class="candidate-name">{{ resume.identity.full_name }}</h1>
+      {% if resume.headline %}
+      <p class="candidate-headline">{{ resume.headline }}</p>
+      {% endif %}
+      <div class="contact-line">
+        {% set contacts = [] %}
+        {% if resume.identity.location %}{% set _ = contacts.append(resume.identity.location) %}{% endif %}
+        {% if resume.identity.email %}{% set _ = contacts.append(resume.identity.email) %}{% endif %}
+        {% if resume.identity.phone %}{% set _ = contacts.append(resume.identity.phone) %}{% endif %}
+        {% if resume.identity.linkedin_url %}{% set _ = contacts.append(resume.identity.linkedin_url) %}{% endif %}
+        {% if resume.identity.github_url %}{% set _ = contacts.append(resume.identity.github_url) %}{% endif %}
+        {% if resume.identity.portfolio_url %}{% set _ = contacts.append(resume.identity.portfolio_url) %}{% endif %}
+        {{ contacts | join('  |  ') }}
+      </div>
+    </header>
+
+    {% if resume.summary %}
+    <section class="resume-section">
+      <h2 class="section-heading">Professional Summary</h2>
+      <p class="summary-text">{{ resume.summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if resume.skill_categories and resume.skill_categories | length > 0 %}
+    <section class="resume-section">
+      <h2 class="section-heading">Technical Skills</h2>
+      <ul class="skills-list">
+        {% for group in resume.skill_categories %}
+        {% if group.skills and group.skills | length > 0 %}
+        <li class="skill-row">
+          <span class="skill-category">{{ group.category }}:</span>
+          <span class="skill-items">{{ group.skills | join(', ') }}</span>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if resume.experience and resume.experience | length > 0 %}
+    <section class="resume-section">
+      <h2 class="section-heading">Professional Experience</h2>
+      {% for role in resume.experience %}
+      <article class="experience-item">
+        <div class="entry-header">
+          <div class="entry-primary">
+            <span class="role-title">{{ role.title }}</span>
+            <span class="company-sep"> — </span>
+            <span class="company-name">{{ role.company }}</span>
+            {% if role.location %}<span class="entry-location"> ({{ role.location }})</span>{% endif %}
+          </div>
+          <div class="entry-dates">{{ role.start_date }}{% if role.end_date %} – {{ role.end_date }}{% endif %}</div>
+        </div>
+
+        {% if role.summary %}
+        <p class="role-summary">{{ role.summary }}</p>
+        {% endif %}
+
+        {% if role.bullets and role.bullets | length > 0 %}
+        <ul class="bullet-list">
+          {% for bullet in role.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if role.projects and role.projects | length > 0 %}
+        <div class="employer-projects">
+          {% for proj in role.projects %}
+          <div class="sub-project">
+            <div class="sub-project-header">
+              <span class="sub-project-name">Project: {{ proj.name }}</span>
+              {% if proj.technologies and proj.technologies | length > 0 %}
+              <span class="sub-project-tech"> [{{ proj.technologies | join(', ') }}]</span>
+              {% endif %}
+            </div>
+            {% if proj.description %}
+            <p class="sub-project-desc">{{ proj.description }}</p>
+            {% endif %}
+            {% if proj.bullets and proj.bullets | length > 0 %}
+            <ul class="bullet-list sub-bullets">
+              {% for pb in proj.bullets %}
+              <li>{{ pb }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.projects and resume.projects | length > 0 %}
+    <section class="resume-section">
+      <h2 class="section-heading">Selected Projects</h2>
+      {% for proj in resume.projects %}
+      <article class="project-item">
+        <div class="entry-header">
+          <div class="entry-primary">
+            <span class="role-title">{{ proj.name }}</span>
+            {% if proj.technologies and proj.technologies | length > 0 %}
+            <span class="sub-project-tech"> — {{ proj.technologies | join(', ') }}</span>
+            {% endif %}
+          </div>
+          {% if proj.url %}<div class="entry-dates">{{ proj.url }}</div>{% endif %}
+        </div>
+        {% if proj.description %}<p class="role-summary">{{ proj.description }}</p>{% endif %}
+        {% if proj.bullets and proj.bullets | length > 0 %}
+        <ul class="bullet-list">
+          {% for pb in proj.bullets %}
+          <li>{{ pb }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.education and resume.education | length > 0 %}
+    <section class="resume-section">
+      <h2 class="section-heading">Education</h2>
+      {% for edu in resume.education %}
+      <article class="education-item">
+        <div class="entry-header">
+          <div class="entry-primary">
+            <span class="role-title">{{ edu.degree }}</span>
+            {% if edu.field_of_study %}<span class="role-title"> in {{ edu.field_of_study }}</span>{% endif %}
+            <span class="company-sep"> — </span>
+            <span class="company-name">{{ edu.institution }}</span>
+            {% if edu.location %}<span class="entry-location"> ({{ edu.location }})</span>{% endif %}
+          </div>
+          <div class="entry-dates">{{ edu.graduation_date or '' }}</div>
+        </div>
+        {% if edu.details %}
+        <p class="edu-details">{{ edu.details }}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if resume.certifications and resume.certifications | length > 0 %}
+    <section class="resume-section">
+      <h2 class="section-heading">Certifications</h2>
+      <ul class="bullet-list compact-list">
+        {% for cert in resume.certifications %}
+        <li>
+          <strong>{{ cert.name }}</strong>{% if cert.issuer %} — {{ cert.issuer }}{% endif %}{% if cert.date %} ({{ cert.date }}){% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if resume.additional_sections and resume.additional_sections | length > 0 %}
+    {% for extra in resume.additional_sections %}
+    {% if extra.items and extra.items | length > 0 %}
+    <section class="resume-section">
+      <h2 class="section-heading">{{ extra.title }}</h2>
+      <ul class="bullet-list compact-list">
+        {% for item in extra.items %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% endfor %}
+    {% endif %}
+  </main>
+</body>
+</html>

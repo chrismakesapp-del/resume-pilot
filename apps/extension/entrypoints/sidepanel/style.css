@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  min-width: 340px;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}

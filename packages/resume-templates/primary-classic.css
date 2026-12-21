@@ -1,0 +1,150 @@
+@page {
+  size: letter;
+  margin: 0.7in 0.78in;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: #000000;
+  background: #ffffff;
+  font-family: "Times New Roman", Times, serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body.length-2-page,
+body.length-3-page {
+  font-size: 11.1pt;
+  line-height: 1.28;
+}
+
+.resume-page {
+  width: 100%;
+}
+
+.resume-header {
+  margin-bottom: 12pt;
+}
+
+.candidate-name {
+  margin: 0 0 8pt 0;
+  font-size: 24pt;
+  font-weight: 700;
+  text-align: center;
+  color: #000000;
+}
+
+.contact-line {
+  margin: 0 0 10pt 0;
+  font-size: 12pt;
+  text-align: center;
+  color: #000000;
+}
+
+.contact-line a {
+  color: #000080;
+  text-decoration: underline;
+}
+
+.candidate-headline {
+  margin: 0;
+  font-size: 12pt;
+  font-weight: 700;
+  text-align: left;
+  color: #000000;
+}
+
+.resume-section {
+  margin: 0 0 12pt 0;
+}
+
+.section-heading {
+  margin: 0 0 8pt 0;
+  font-size: 18pt;
+  font-weight: 700;
+  color: #000000;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.summary-text {
+  margin: 0;
+  font-size: 12pt;
+  line-height: 1.32;
+}
+
+.skills-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-row {
+  margin: 0 0 10pt 0;
+  font-size: 11.1pt;
+  line-height: 1.28;
+}
+
+.skill-category {
+  font-weight: 700;
+}
+
+.experience-item,
+.project-item,
+.education-item {
+  margin: 0 0 12pt 0;
+}
+
+.company-name {
+  margin: 0 0 3pt 0;
+  font-size: 14.1pt;
+  font-weight: 700;
+  color: #000000;
+}
+
+.role-title {
+  font-size: 11.1pt;
+  font-weight: 700;
+  color: #000000;
+}
+
+.role-meta {
+  margin: 1pt 0 4pt 0;
+  font-size: 11.1pt;
+  font-style: italic;
+  color: #000000;
+}
+
+.role-summary,
+.edu-details {
+  margin: 3pt 0 6pt 0;
+  font-size: 11.1pt;
+  font-weight: 700;
+  color: #000000;
+}
+
+.bullet-list {
+  margin: 4pt 0 0 0;
+  padding-left: 18pt;
+}
+
+.bullet-list li {
+  margin: 0 0 3.5pt 0;
+  font-size: 11.1pt;
+  line-height: 1.28;
+}
+
+.sub-project {
+  margin-top: 8pt;
+}
+
+.sub-project-name {
+  margin: 0 0 4pt 0;
+  font-size: 11.1pt;
+  font-weight: 700;
+}
